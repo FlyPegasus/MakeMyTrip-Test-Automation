@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-09-11T20:03:28 IST" name="AutomationSuite" finished-at="2025-09-11T20:03:40 IST" duration-ms="12167">
+  <suite started-at="2025-09-11T20:52:55 IST" name="AutomationSuite" finished-at="2025-09-11T20:53:27 IST" duration-ms="32077">
     <groups>
     </groups>
-    <test started-at="2025-09-11T20:03:28 IST" name="MakeMyTripTests-Firefox" finished-at="2025-09-11T20:03:40 IST" duration-ms="12167">
+    <test started-at="2025-09-11T20:52:55 IST" name="MakeMyTripTests-Firefox" finished-at="2025-09-11T20:53:27 IST" duration-ms="32077">
       <class name="tests.LoginTest">
-        <test-method is-config="true" signature="openBrowser(java.lang.String)[pri:0, instance:tests.LoginTest@3e62d773]" started-at="2025-09-11T20:03:28 IST" name="openBrowser" finished-at="2025-09-11T20:03:36 IST" duration-ms="7829" status="PASS">
+        <test-method is-config="true" signature="openBrowser(java.lang.String)[pri:0, instance:tests.LoginTest@18ece7f4]" started-at="2025-09-11T20:52:55 IST" name="openBrowser" finished-at="2025-09-11T20:53:07 IST" duration-ms="11614" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -18,19 +18,40 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- openBrowser -->
-        <test-method signature="EnterLoginCredential()[pri:1, instance:tests.LoginTest@3e62d773]" started-at="2025-09-11T20:03:36 IST" name="EnterLoginCredential" finished-at="2025-09-11T20:03:39 IST" duration-ms="2734" status="PASS">
+        <test-method signature="EnterLoginCredential()[pri:1, instance:tests.LoginTest@18ece7f4]" started-at="2025-09-11T20:53:07 IST" name="EnterLoginCredential" finished-at="2025-09-11T20:53:08 IST" duration-ms="1146" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- EnterLoginCredential -->
-        <test-method signature="testClosePopup()[pri:2, instance:tests.LoginTest@3e62d773]" started-at="2025-09-11T20:03:39 IST" name="testClosePopup" finished-at="2025-09-11T20:03:39 IST" duration-ms="202" status="PASS">
+        <test-method signature="testClosePopup()[pri:2, instance:tests.LoginTest@18ece7f4]" started-at="2025-09-11T20:53:08 IST" name="testClosePopup" finished-at="2025-09-11T20:53:08 IST" duration-ms="212" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- testClosePopup -->
-        <test-method is-config="true" signature="destroyBrowser()[pri:0, instance:tests.LoginTest@3e62d773]" started-at="2025-09-11T20:03:39 IST" name="destroyBrowser" finished-at="2025-09-11T20:03:40 IST" duration-ms="1306" status="PASS">
+        <test-method is-config="true" signature="destroyBrowser()[pri:0, instance:tests.LoginTest@18ece7f4]" started-at="2025-09-11T20:53:08 IST" name="destroyBrowser" finished-at="2025-09-11T20:53:09 IST" duration-ms="1295" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- destroyBrowser -->
       </class> <!-- tests.LoginTest -->
+      <class name="tests.HotelTest">
+        <test-method is-config="true" signature="setup(java.lang.String)[pri:0, instance:tests.HotelTest@3576ddc2]" started-at="2025-09-11T20:53:09 IST" name="setup" finished-at="2025-09-11T20:53:19 IST" duration-ms="9324" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[firefox]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="hotelSearchWithFutureDatesTest()[pri:0, instance:tests.HotelTest@3576ddc2]" started-at="2025-09-11T20:53:19 IST" name="hotelSearchWithFutureDatesTest" description="Search hotels in a valid location with future check-in and check-out dates" finished-at="2025-09-11T20:53:26 IST" duration-ms="7091" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- hotelSearchWithFutureDatesTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:tests.HotelTest@3576ddc2]" started-at="2025-09-11T20:53:26 IST" name="tearDown" finished-at="2025-09-11T20:53:27 IST" duration-ms="1336" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- tests.HotelTest -->
     </test> <!-- MakeMyTripTests-Firefox -->
   </suite> <!-- AutomationSuite -->
 </testng-results>

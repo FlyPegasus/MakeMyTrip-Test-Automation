@@ -130,7 +130,7 @@ public class HotelTest {
     
 
     @AfterClass
-    public void tearDown() {
+    public void tearDown() throws InterruptedException {
     	hotel.closeBrowser();
     }
 

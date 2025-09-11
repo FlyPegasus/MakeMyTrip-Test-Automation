@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         // Jenkins will install JDK & Maven automatically if configured
-        jdk 'JDK11'  // Use the name from Jenkins Global Tool Config
+        jdk 'JDK21'  // Use the name from Jenkins Global Tool Config
         maven 'Maven3' // Optional if not using mvnw
     }
 

@@ -92,7 +92,7 @@ public class HotelPage {
 	public HotelPage(WebDriver driver) {
 		this.driver = driver;
 		this.actions = new Actions(driver);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		PageFactory.initElements(driver, this);
 	}
 	

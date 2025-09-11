@@ -17,7 +17,7 @@ pipeline {
         stage('Build & Test') {
             steps {
                 // If using mvnw (recommended)
-                sh './mvnw clean test'
+                bat './mvnw clean test'
                 // On Windows agents use: bat 'mvnw.cmd clean test'
             }
         }

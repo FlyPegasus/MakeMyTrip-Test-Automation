@@ -3,6 +3,7 @@ package tests;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import base.DriverSetup;
@@ -14,8 +15,9 @@ public class LoginTest {
     WebDriver driver;
 
     @BeforeClass
-    public void openBrowser() {
-        driver = DriverSetup.getDriver();
+    @Parameters("browser")
+    public void openBrowser(String browser) {
+        driver = DriverSetup.getDriver(browser);
         String url = ConfigReader.getProperty("baseURL");
         driver.get(url);
         login = new LoginPage(driver);  

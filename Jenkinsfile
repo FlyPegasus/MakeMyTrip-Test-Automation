@@ -2,9 +2,8 @@ pipeline {
     agent any
 
     tools {
-        // Jenkins will install JDK & Maven automatically if configured
-        jdk 'JDK21'  // Use the name from Jenkins Global Tool Config
-        maven 'Maven3.9' // Optional if not using mvnw
+        jdk 'JDK21'
+        maven 'Maven3.9'
     }
 
     stages {
@@ -16,16 +15,13 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                // If using mvnw (recommended)
                 bat 'mvn clean test'
-                // On Windows agents use: bat 'mvnw.cmd clean test'
             }
         }
 
         stage('Archive Reports') {
             steps {
                 junit '/target/surefire-reports/*.xml'
-                publishTestNGResults testNGPattern: '/test-output/testng-results.xml'
             }
         }
     }

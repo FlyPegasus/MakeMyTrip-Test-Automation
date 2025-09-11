@@ -92,7 +92,7 @@ public class HotelPage {
 	public HotelPage(WebDriver driver) {
 		this.driver = driver;
 		this.actions = new Actions(driver);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 		PageFactory.initElements(driver, this);
 	}
 	
@@ -122,12 +122,11 @@ public class HotelPage {
 		wait.until(ExpectedConditions.elementToBeClickable(hotelIcon)).click();
 	}
 	
-	public void enterDestination(String destination) throws InterruptedException {
+	public void enterDestination(String destination) {
 		wait.until(ExpectedConditions.elementToBeClickable(destinationInput));
         destinationInput.click();
 		wait.until(ExpectedConditions.elementToBeClickable(searchBox));
 		searchBox.sendKeys(destination);
-		Thread.sleep(2000);
 //		searchBox.sendKeys(Keys.ENTER);
 		wait.until(ExpectedConditions.elementToBeClickable(searchItem));
 		searchItem.click();
@@ -194,13 +193,14 @@ public class HotelPage {
         searchButton.click();
     }
 	
-	public boolean applyStarRatingFilter(int stars) throws InterruptedException {
+	public boolean applyStarRatingFilter(int stars) {
         WebElement starFilterCheckbox = driver.findElement(By.xpath("//input[@aria-label='" + stars + " Star']/following-sibling::label"));
         wait.until(ExpectedConditions.elementToBeClickable(starFilterCheckbox));
         System.out.println("4 stars clicked!");
         starFilterCheckbox.click();
-        Thread.sleep(5000);
-        List<WebElement> ratingElements = driver.findElements(By.xpath("//span[@id='hlistpg_hotel_star_rating']"));
+//        Thread.sleep(5000);
+//        List<WebElement> ratingElements = driver.findElements(By.xpath("//span[@id='hlistpg_hotel_star_rating']"));
+        List<WebElement> ratingElements = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath("//span[@id='hlistpg_hotel_star_rating']")));
 
         boolean allAreFourStars = true;
 
@@ -257,7 +257,6 @@ public class HotelPage {
     	else {
     		wait.until(ExpectedConditions.elementToBeClickable(lowestPriceSort));
     		lowestPriceSort.click();
-//    		Thread.sleep(2000);
     		wait.until(ExpectedConditions.visibilityOfAllElements(lowestPrice));
     		System.out.println("Lowest Price: " + lowestPrice.getText());
     	}
@@ -308,7 +307,7 @@ public class HotelPage {
     
     public void takeProof(String fileName) throws IOException {
     	File src = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
-        File dest = new File("target/screenshots/" + fileName + ".png");
+        File dest = new File("test-output/screenshots/" + fileName + ".png");
         // Make sure the directory exists
         dest.getParentFile().mkdirs();
         // Copy screenshot to destination

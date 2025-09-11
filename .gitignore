@@ -1,7 +1,7 @@
 # ========================
 # Maven Build Directories
 # ========================
-/target/
+
 !.mvn/wrapper/maven-wrapper.jar
 
 # Maven Wrapper files
@@ -29,6 +29,7 @@ out/
 .classpath
 .project
 .settings/
+target/
 
 # NetBeans
 nbproject/private/

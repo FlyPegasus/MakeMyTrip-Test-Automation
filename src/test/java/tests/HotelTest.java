@@ -28,8 +28,8 @@ public class HotelTest {
     public void hotelSearchWithFutureDatesTest() throws InterruptedException {
     	hotel.selectHotelOption();
         hotel.enterDestination("Ranchi");
-        hotel.selectCheckInDate("Sun Aug 31 2025");
-        hotel.selectCheckOutDate("Wed Sep 03 2025");
+        hotel.selectCheckInDate("Tue Sep 23 2025");
+        hotel.selectCheckOutDate("Thu Sep 25 2025");
         hotel.selectRoomAndGuest();
         hotel.clickSearch();
 
@@ -37,45 +37,30 @@ public class HotelTest {
     }
     
     @Test(priority = 1, description = "Apply filters like star rating, amenities, and price range")
-    public void hotelFilterApplicationTest() throws InterruptedException, IOException {
-    	Thread.sleep(2000);
+    public void hotelFilterApplicationTest() throws IOException {
     	hotel.closeDeal();
-    	Thread.sleep(2000);
 //        Assert.assertTrue(hotel.applyStarRatingFilter(3));
         Assert.assertTrue(hotel.applyStarRatingFilter(4));
 //        Assert.assertTrue(hotel.applyStarRatingFilter(5));
-        Thread.sleep(2000);
         hotel.closeDeal();
-    	Thread.sleep(1000);
         hotel.applyAmenitiesFilter("Wi-Fi");
-        Thread.sleep(2000);
         hotel.closeDeal();
-    	Thread.sleep(1000);
         hotel.applyPriceRangeFilter(2000, 5000);
-        Thread.sleep(1000);
         hotel.closeDeal();
-    	Thread.sleep(1000);
         hotel.takeProof("Amenities");
     }
     
     
     @Test(priority = 2, description = "Sort hotel results by rating or lowest price")
-    public void hotelSortResults() throws InterruptedException {
-
+    public void hotelSortResults() {
         hotel.sortResultsBy("Rating");
-        Thread.sleep(2000);
         hotel.closeDeal();
-    	Thread.sleep(1000);
-
 //        hotel.sortResultsBy("Price");
     }
 
     @Test(priority = 3, description = "Open hotel detail page and verify room types and prices")
-    public void hotelDetailPageValidation() throws InterruptedException {
-        Thread.sleep(2000);
-
+    public void hotelDetailPageValidation() {
         hotel.openHotelDetailPage();   // open first hotel details
-        Thread.sleep(1000);
     }
 
     @Test(priority = 4, description = "Book a hotel room with valid guest details")
@@ -98,7 +83,7 @@ public class HotelTest {
 	    	hotel.enterDestination("Delhi");
 	        hotel.clickSearch();
 			hotel.selectCheckInDate(pastDate);
-			Thread.sleep(2000);
+//			Thread.sleep(2000);
 			pastDateSelected = true;
 		} catch (Exception e) {
 			System.out.println("    Past check-in date was disabled: " + pastDate);
@@ -114,8 +99,8 @@ public class HotelTest {
     public void hotelSearchWithSameCheckinCheckoutDate() {
     	try {
 	        hotel.enterDestination("Goa");
-	        hotel.selectCheckInDate("2025-09-01");
-	        hotel.selectCheckOutDate("2025-09-01");
+	        hotel.selectCheckInDate("Tue Sep 23 2025");
+	        hotel.selectCheckOutDate("Tue Sep 23 2025");
 	        hotel.selectRoomAndGuest();
 	        hotel.clickSearch();
 	        System.out.println("Test Failed: Same check-out date cannot be selected");
@@ -133,8 +118,8 @@ public class HotelTest {
         	hotel.refresh();
         	hotel.selectHotelOption();
             hotel.emptyDestination();
-            hotel.selectCheckInDate("2025-09-04");
-            hotel.selectCheckOutDate("2025-09-07");
+            hotel.selectCheckInDate("Tue Sep 23 2025");
+            hotel.selectCheckOutDate("Thu Sep 25 2025");
             hotel.clickSearch();
             hotel.takeProof("Empty Destination");
             System.out.println("Test Failed: Search without entering destination should show validation error");

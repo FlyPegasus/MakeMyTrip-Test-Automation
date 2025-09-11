@@ -12,7 +12,6 @@
           <include name="hotelFilterApplicationTest"/>
           <include name="setup"/>
           <include name="tearDown"/>
-          <include name="hotelDetailPageValidation"/>
           <include name="hotelRoomBooking"/>
         </methods>
       </class> <!-- tests.HotelTest -->

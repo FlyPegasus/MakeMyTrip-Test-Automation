@@ -5,8 +5,12 @@
     <classes>
       <class name="tests.HotelTest">
         <methods>
+          <include name="hotelFilterApplicationTest"/>
+          <include name="hotelSortResults"/>
+          <include name="hotelSearchWithFutureDatesTest"/>
           <include name="setup"/>
           <include name="tearDown"/>
+          <include name="hotelDetailPageValidation"/>
           <include name="hotelRoomBooking"/>
         </methods>
       </class> <!-- tests.HotelTest -->

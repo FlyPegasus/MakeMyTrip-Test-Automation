@@ -317,4 +317,8 @@ public class HotelPage {
     public void goBack() {
     	driver.navigate().back();
     }
+    
+    public void closeBrowser() {
+		driver.close();
+	}
 }

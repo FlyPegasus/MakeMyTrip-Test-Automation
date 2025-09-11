@@ -27,9 +27,6 @@ pipeline {
     }
 
     post {
-        always {
-            archiveArtifacts artifacts: 'target//*.jar', fingerprint: true
-        }
         success {
             echo '✅ Build & Tests passed!'
         }

@@ -11,6 +11,8 @@
         <parameter name="browser" value="firefox"/>
         <classes>
             <class name="tests.LoginTest"/>
+            <class name="tests.FlightTest"/>
+            <class name="tests.HotelTest"/>
         </classes>
     </test>
 

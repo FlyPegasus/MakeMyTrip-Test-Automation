@@ -4,7 +4,7 @@ pipeline {
     tools {
         // Jenkins will install JDK & Maven automatically if configured
         jdk 'JDK21'  // Use the name from Jenkins Global Tool Config
-        maven 'Maven3' // Optional if not using mvnw
+        maven 'Maven3.1' // Optional if not using mvnw
     }
 
     stages {
@@ -17,7 +17,7 @@ pipeline {
         stage('Build & Test') {
             steps {
                 // If using mvnw (recommended)
-                bat 'mvnw.cmd clean test'
+                bat 'mvn clean test'
                 // On Windows agents use: bat 'mvnw.cmd clean test'
             }
         }

@@ -9,7 +9,7 @@ pipeline {
     parameters {
         choice(
             name: 'SUITE',
-            choices: ['-Psmoke', '-Pregression', 'testng.xml'],
+            choices: ['-Psmoke', '-Pregression'],
             description: 'Choose which TestNG suite to run'
         )
     }
@@ -23,7 +23,7 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                bat 'mvn clean test ${params.SUITE}'
+                bat "mvn clean test ${params.SUITE}"
             }
         }
 

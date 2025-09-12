@@ -30,7 +30,6 @@ out/
 .project
 .settings/
 target/
-test-output/
 
 # NetBeans
 nbproject/private/

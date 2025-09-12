@@ -5,6 +5,14 @@ pipeline {
         jdk 'JDK21'
         maven 'Maven3.9'
     }
+    
+    parameters {
+        choice(
+            name: 'SUITE',
+            choices: ['-Psmoke', '-Pregression', 'testng.xml'],
+            description: 'Choose which TestNG suite to run'
+        )
+    }
 
     stages {
         stage('Checkout') {
@@ -15,7 +23,7 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                bat 'mvn clean test'
+                bat 'mvn clean test ${params.SUITE}'
             }
         }
 

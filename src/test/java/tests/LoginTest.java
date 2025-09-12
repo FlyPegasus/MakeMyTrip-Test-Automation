@@ -14,7 +14,7 @@ public class LoginTest {
     LoginPage login;
     WebDriver driver;
 
-    @BeforeClass
+    @BeforeClass(groups = {"regression", "smoke"})
     @Parameters("browser")
     public void openBrowser(String browser) {
         driver = DriverSetup.getDriver(browser);
@@ -22,22 +22,19 @@ public class LoginTest {
         driver.get(url);
         login = new LoginPage(driver);  
     }
-    @Test(priority = 1)
+    @Test(priority = 1, groups = {"regression", "smoke"})
     public void EnterLoginCredential() throws InterruptedException {
     	login.enterMobile("9838297040");
-//    	Thread.sleep(2000);
     	login.clickContinue();
-//    	Thread.sleep(2000);
-//    	login.enterOTP("1234");
     }
     
     
-    @Test(priority = 2)
+    @Test(priority = 2, groups = {"regression", "smoke"})
     public void testClosePopup() {
         login.closeLogin();  
     }
 
-    @AfterClass
+    @AfterClass(groups = {"regression", "smoke"})
     public void destroyBrowser() {
         login.closeBrowser();
     }
